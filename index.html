@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,7 +17,7 @@
             min-height: 100vh;
             padding: 20px;
             box-sizing: border-box;
-            padding-bottom: 80px; /* Space for the bottom bar */
+            padding-bottom: 80px;
         }
 
         .wrapper {
@@ -38,7 +39,7 @@
             background-color: rgba(200, 220, 240, 0.4);
             border-radius: 10px;
             position: relative;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
             overflow: hidden;
             min-height: 300px;
             cursor: pointer;
@@ -52,111 +53,134 @@
         }
 
         .media-item-container img,
-        .media-item-container iframe {
-            cursor: pointer;
-        }
+        .media-item-container iframe,
         .media-title a {
             cursor: pointer;
         }
 
         .box-content {
-            position: relative; width: 100%; height: auto; box-sizing: border-box;
+            position: relative;
+            width: 100%;
+            height: auto;
+            box-sizing: border-box;
             background-color: rgba(255, 255, 255, 0.97);
-            border-radius: 10px; color: #2c3e50;
-            opacity: 1; transform: scale(1) translateY(0); visibility: visible;
-            max-height: none; padding: 0; overflow: hidden;
-            display: flex; flex-direction: column;
+            border-radius: 10px;
+            color: #2c3e50;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
         }
 
-        .media-view, .placeholder-content-view {
-            width: 100%; box-sizing: border-box; padding: 20px;
-            opacity: 0; max-height: 0; overflow: hidden;
+        .media-view,
+        .placeholder-content-view {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 0 20px;
+            opacity: 0;
+            max-height: 0;
+            overflow: hidden;
             transform: translateY(10px);
             transition: opacity 0.25s ease-out,
-                        max-height 0.3s ease-out,
-                        transform 0.25s ease-out;
+                max-height 0.3s ease-out,
+                padding 0.25s ease-out,
+                transform 0.25s ease-out;
         }
+
         .media-view.active-internal-view,
         .placeholder-content-view.active-internal-view {
-            opacity: 1; max-height: 4000px; /* Increased max-height */
+            padding: 20px;
+            opacity: 1;
+            max-height: 4000px;
             transform: translateY(0);
         }
 
-        .placeholder-content-view h2 {
-            margin-top: 0;
-            margin-bottom: 0.8em;
-            color: #1a2533;
-            font-size: 1.2em;
+        .media-item-container {
+            width: 100%;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
 
-        .media-item-container {
-            width: 100%; margin-bottom: 15px; display: flex;
-            justify-content: center; align-items: center;
-        }
         .media-item-container img,
         .media-item-container iframe {
-            max-width: 100%; max-height: 65vh;
+            max-width: 100%;
+            max-height: 65vh;
             height: auto;
-            border-radius: 5px; border: none; display: block;
+            border-radius: 5px;
+            border: none;
+            display: block;
         }
+
         .media-title {
-            font-size: 1.0em; /* Adjusted for potentially longer captions */
-            margin: 0; font-weight: bold; text-align: center;
-            line-height: 1.4; /* Adjusted for multi-line */
-        }
-        .media-title a { color: #0056b3; text-decoration: none; }
-        .media-title a:hover { text-decoration: underline; }
-        .media-loading, .media-error {
-            text-align: center; padding: 20px; font-style: italic; color: #777;
+            font-size: 1.0em;
+            margin: 0;
+            font-weight: bold;
+            text-align: center;
+            line-height: 1.4;
         }
 
-        .tao-text-section {
-            white-space: pre-wrap;
-            margin-bottom: 1em;
-            line-height: 1.6;
-            font-size: 0.95em;
-            text-align: left;
-        }
-        .tao-text-section:last-child {
-            margin-bottom: 0;
-        }
-
-        .tao-attribution {
-            font-size: 0.75em;
-            color: #555;
-            text-align: right;
-            margin-top: 20px;
-            padding-top: 10px;
-            border-top: 1px solid #eaeaea;
-        }
-        .tao-attribution a {
+        .media-title a {
             color: #0056b3;
             text-decoration: none;
         }
-        .tao-attribution a:hover {
+
+        .media-title a:hover {
             text-decoration: underline;
         }
 
-        .bottom-logo-bar { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background-color: rgba(40, 60, 100, 0.85); padding: 10px 15px; border-radius: 12px; box-shadow: 0 -2px 10px rgba(0,0,0,0.2); z-index: 1000; display: flex; gap: 12px; align-items: center; }
-        .bottom-logo-bar a { display: inline-flex; align-items: center; justify-content: center; transition: transform 0.2s ease; padding: 3px; }
-        .bottom-logo-bar a:hover { transform: scale(1.15); }
-        .bottom-logo-bar img { height: 28px; width: auto; display: block; }
-        .bottom-logo-bar span.img-alt-text { font-size: 10px; color: #fff; padding: 5px; display: inline-block; border: 1px solid #fff; border-radius: 3px; line-height: 1; }
+        .media-source {
+            font-size: 0.78em;
+            color: #6b7c93;
+            text-align: center;
+            margin-top: 8px;
+        }
 
+        .media-loading,
+        .media-error {
+            text-align: center;
+            padding: 20px;
+            font-style: italic;
+            color: #777;
+        }
+
+        .weerplazaWidget {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid rgb(244, 244, 244);
+            box-sizing: border-box;
+            overflow: hidden;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .weerplaza-radar {
+            max-width: 500px;
+            height: 698px;
+        }
+
+        .weerplaza-small {
+            max-width: 370px;
+            height: 350px;
+        }
     </style>
 </head>
+
 <body>
     <div class="wrapper">
         <div class="box" id="box1" onclick="handleMediaBoxClick(event)">
             <div class="box-content">
                 <div class="media-view active-internal-view">
                     <div class="media-item-container">
-                        <div class="media-loading">Loading Rijksmuseum Art...</div>
+                        <div class="media-loading">Loading artwork...</div>
                     </div>
-                    <h3 class="media-title"><a href="#" target="_blank" rel="noopener noreferrer">Rijksmuseum Art Title</a></h3>
+                    <h3 class="media-title"><a href="#" target="_blank" rel="noopener noreferrer">Loading...</a></h3>
+                    <div class="media-source"></div>
                 </div>
                 <div class="placeholder-content-view">
-                    <iframe frameborder="0" scrolling="no" class="weerplazaWidget" src="https://www.weerplaza.nl/weerwidgets/regenradar/?SXNGdWxsV2lkdGg9ZmFsc2UmSXNIRD10cnVlJlpvb21MZXZlbD03" style="width: 100% !important; max-width: 500px; height: 698px !important; padding: 10px; border: 1px solid rgb(244, 244, 244) !important; box-sizing: border-box !important;"></iframe>
+                    <iframe class="weerplazaWidget weerplaza-radar"
+                        src="https://www.weerplaza.nl/weerwidgets/regenradar/?SXNGdWxsV2lkdGg9ZmFsc2UmSXNIRD10cnVlJlpvb21MZXZlbD03"
+                        title="Weerplaza Regenradar"></iframe>
                 </div>
             </div>
         </div>
@@ -165,417 +189,539 @@
             <div class="box-content">
                 <div class="media-view active-internal-view">
                     <div class="media-item-container">
-                        <div class="media-loading">Loading Metropolitan Museum Art...</div>
+                        <div class="media-loading">Loading artwork...</div>
                     </div>
                     <h3 class="media-title">
-                        <a href="#" target="_blank" rel="noopener noreferrer">Metropolitan Museum Art Title</a>
+                        <a href="#" target="_blank" rel="noopener noreferrer">Loading...</a>
                     </h3>
+                    <div class="media-source"></div>
                 </div>
                 <div class="placeholder-content-view">
-                    <iframe frameborder="0" scrolling="no" class="weerplazaWidget" src="https://www.weerplaza.nl/weerwidgets/locatie/10728/?" style="width: 100% !important; max-width: 370px !important; height: 350px !important; padding: 10px; border: 1px solid rgb(244, 244, 244) !important; box-sizing: border-box !important;"></iframe>
-                    <iframe frameborder="0" scrolling="no" class="weerplazaWidget" src="https://www.weerplaza.nl/weerwidgets/verwachting/10728/?" style="width: 100% !important; max-width: 370px !important; height: 350px !important; padding: 10px; border: 1px solid rgb(244, 244, 244) !important; box-sizing: border-box !important;"></iframe>
+                    <iframe class="weerplazaWidget weerplaza-small"
+                        src="https://www.weerplaza.nl/weerwidgets/locatie/10728/?" title="Weerplaza Locatie"></iframe>
+                    <iframe class="weerplazaWidget weerplaza-small"
+                        src="https://www.weerplaza.nl/weerwidgets/verwachting/10728/?"
+                        title="Weerplaza Verwachting"></iframe>
                 </div>
             </div>
         </div>
     </div>
 
-    <!--
-    <div class="bottom-logo-bar">
-        <a href="https://mail.google.com/" target="_blank" rel="noopener noreferrer" title="Gmail"><img src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Gmail_icon_%282020%29.svg" alt="Gmail Logo" onerror="this.outerHTML = '<span class=\'img-alt-text\'>' + this.alt + '</span>'"></a>
-        <a href="https://calendar.google.com/" target="_blank" rel="noopener noreferrer" title="Google Calendar"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Google_Calendar_icon_%282020%29.svg" alt="Google Calendar Logo" onerror="this.outerHTML = '<span class=\'img-alt-text\'>' + this.alt + '</span>'"></a>
-        <a href="https://tasks.google.com/" target="_blank" rel="noopener noreferrer" title="Google Tasks"><img src="https://upload.wikimedia.org/wikipedia/commons/5/5b/Google_Tasks_2021.svg" alt="Google Tasks Logo" onerror="this.outerHTML = '<span class=\'img-alt-text\'>' + this.alt + '</span>'"></a>
-        <a href="https://keep.google.com/" target="_blank" rel="noopener noreferrer" title="Google Keep"><img src="https://upload.wikimedia.org/wikipedia/commons/c/cb/Google_Keep_2020_Logo.svg" alt="Google Keep Logo" onerror="this.outerHTML = '<span class=\'img-alt-text\'>' + this.alt + '</span>'"></a>
-        <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer" title="Google Gemini"><img src="https://upload.wikimedia.org/wikipedia/commons/8/8f/Google-gemini-icon.svg" alt="Google Gemini Logo" onerror="this.outerHTML = '<span class=\'img-alt-text\'>' + this.alt + '</span>'"></a>
-        <a href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" title="Google Maps"><img src="https://upload.wikimedia.org/wikipedia/commons/a/aa/Maps_icon_%282020%29.svg" alt="Google Maps Logo" onerror="this.outerHTML = '<span class=\'img-alt-text\'>' + this.alt + '</span>'"></a>
-        <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" title="YouTube"><img src="https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg" alt="YouTube Logo" onerror="this.outerHTML = '<span class=\'img-alt-text\'>' + this.alt + '</span>'"></a>
-    </div>
-    -->
-
     <script>
-        const rijksApiKey = 'LCaM9ZlM'; // Your Rijksmuseum API Key
+        // --- Utility Helpers ---
+        const delay = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 
-        function activateView(viewElement, boxElement) {
-            requestAnimationFrame(() => {
-                const currentScrollHeight = viewElement.scrollHeight;
-                viewElement.style.maxHeight = currentScrollHeight + 'px';
-
-                if (boxElement && !boxElement.classList.contains('content-shown')) {
-                    boxElement.classList.add('content-shown');
+        async function fetchJsonWithTimeout(url, options = {}, timeoutMs = 8000) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), timeoutMs);
+            try {
+                const response = await fetch(url, { ...options, signal: controller.signal });
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
                 }
+                return await response.json();
+            } finally {
+                clearTimeout(timer);
+            }
+        }
+
+        function preloadImage(url, altText, timeoutMs = 12000) {
+            return new Promise((resolve, reject) => {
+                const img = document.createElement('img');
+                img.referrerPolicy = 'no-referrer';
+                img.alt = altText || 'Museum Artwork';
+
+                const timer = setTimeout(() => {
+                    img.onload = null;
+                    img.onerror = null;
+                    reject(new Error('Image load timed out'));
+                }, timeoutMs);
+
+                img.onload = () => {
+                    clearTimeout(timer);
+                    resolve(img);
+                };
+                img.onerror = () => {
+                    clearTimeout(timer);
+                    reject(new Error('Image failed to load'));
+                };
+
+                img.src = url;
             });
         }
 
-        // --- API Integration & Art Fetching ---
-        // The following sections handle fetching data from different museum APIs.
-        // Each museum has a different way of providing data, so they have their own dedicated functions.
-        // The general structure is:
-        // 1. A "fetch" function that communicates with the API to get artwork data.
-        // 2. A "display" function that takes that data and puts it on the page.
-
-        // --- Rijksmuseum Functions (for Box 1) ---
-        /**
-         * Fetches a random artwork from the Rijksmuseum's collection.
-         * The Rijksmuseum API has a large collection but limits direct access to the first 10,000 items.
-         * This function works around that by:
-         * 1. First, checking the total number of available artworks with images.
-         * 2. Calculating a random page number within the accessible limit (10,000 items).
-         * 3. Fetching that random page of artworks.
-         * 4. Picking one random artwork from that page's results.
-         * 5. Fetching the full details for that single artwork to display it.
-         *
-         * Key API Parameters Used:
-         * - key: Your personal API key (stored in the `rijksApiKey` variable).
-         * - format: 'json' - We request the data in JSON format, which is easy to use in JavaScript.
-         * - imgonly: 'true' - Filters for artworks that have an image available.
-         * - ps: 'results per page' - How many items to return in one list (max 100).
-         * - p: 'page number' - Which page of results to retrieve.
-         */
-        async function fetchRijksmuseumArt(boxElement) {
-            const boxId = boxElement.id;
-            const mediaView = boxElement.querySelector('.media-view');
-            const mediaContainer = mediaView.querySelector('.media-item-container');
-            const titleLink = mediaView.querySelector('.media-title a');
-
-            if (!mediaContainer || !titleLink) {
-                if (mediaContainer) mediaContainer.innerHTML = `<div class="media-error">Page Error: Display elements not found for Rijksmuseum.</div>`;
-                else console.error("Critical Page Error: mediaContainer not found for Rijksmuseum in " + boxId);
-                if (mediaView) activateView(mediaView, boxElement);
-                else if (boxElement) boxElement.classList.add('content-shown');
-                return;
-            }
-            mediaContainer.innerHTML = '<div class="media-loading">Loading Rijksmuseum Art...</div>';
-            titleLink.textContent = 'Loading art data...';
-            titleLink.href = '#';
-            if (mediaView.classList.contains('active-internal-view')) {
-                activateView(mediaView, boxElement);
-            }
-
-            const resultsPerPage = 100; // Max results per page from the API
-            const baseUrl = `https://www.rijksmuseum.nl/api/en/collection?key=${rijksApiKey}&format=json&imgonly=true`;
-            const maxAccessibleItems = 10000; // Rijksmuseum API pagination limit
-
-            try {
-                // First, find out the total number of artworks with images available.
-                const countUrl = `${baseUrl}&ps=1`;
-                const responseCount = await fetch(countUrl);
-                if (!responseCount.ok) throw new Error(`Rijksmuseum API (count) error! status: ${responseCount.status}`);
-                const dataCount = await responseCount.json();
-                const totalArtworks = dataCount.count;
-                if (!totalArtworks || totalArtworks === 0) {
-                    throw new Error('No art objects with images found in Rijksmuseum collection.');
-                }
-
-                // The API limits pagination to the first 10,000 results.
-                // We'll pick a random item from this accessible pool.
-                const accessibleArtworks = Math.min(totalArtworks, maxAccessibleItems);
-                const totalPages = Math.ceil(accessibleArtworks / resultsPerPage);
-
-                // Calculate a random page number to fetch (API pages are 0-indexed).
-                const randomPage = Math.floor(Math.random() * totalPages);
-
-                // Fetch the list of artworks from that random page.
-                const collectionUrl = `${baseUrl}&p=${randomPage}&ps=${resultsPerPage}`;
-                const responseCollection = await fetch(collectionUrl);
-                if (!responseCollection.ok) throw new Error(`Rijksmuseum API (collection) error! status: ${responseCollection.status}`);
-                const dataCollection = await responseCollection.json();
-                if (!dataCollection.artObjects || dataCollection.artObjects.length === 0) throw new Error('No art objects found on the randomly selected page. This can happen near the API pagination limit.');
-                
-                // Pick a random artwork from the results of that page.
-                const randomIndex = Math.floor(Math.random() * dataCollection.artObjects.length);
-                const randomArtObjectSummary = dataCollection.artObjects[randomIndex];
-                const objectNumber = randomArtObjectSummary.objectNumber;
-
-                // Fetch the detailed information for the chosen artwork.
-                const detailUrl = `https://www.rijksmuseum.nl/api/en/collection/${objectNumber}?key=${rijksApiKey}&format=json`;
-                const responseDetail = await fetch(detailUrl);
-                if (!responseDetail.ok) throw new Error(`Rijksmuseum API (detail for ${objectNumber}) error! status: ${responseDetail.status}`);
-                const dataDetail = await responseDetail.json();
-                if (!dataDetail.artObject) throw new Error('Could not retrieve art object details from Rijksmuseum.');
-                
-                displayRijksmuseumArt(boxElement, dataDetail.artObject);
-            } catch (error) {
-                console.error("Error fetching Rijksmuseum art for " + boxId + ":", error);
-                mediaContainer.innerHTML = `<div class="media-error">Failed to load Rijksmuseum art: ${error.message}</div>`;
-                titleLink.textContent = 'Failed to load title';
-                if (mediaView.classList.contains('active-internal-view')) {
-                    activateView(mediaView, boxElement);
-                }
-            }
+        function pickRandom(array) {
+            return array[Math.floor(Math.random() * array.length)];
         }
 
-        function displayRijksmuseumArt(boxElement, artData) {
-            const mediaView = boxElement.querySelector('.media-view');
-            const mediaContainer = mediaView.querySelector('.media-item-container');
-            const titleLink = mediaView.querySelector('.media-title a');
-            // console.log("Full artData for Rijksmuseum:", artData); // For debugging
-            mediaContainer.innerHTML = '';
-            const updateHeights = () => {
-                if (mediaView.classList.contains('active-internal-view')) {
-                    activateView(mediaView, boxElement);
-                }
-            };
-            let imageUrlForDisplay = null;
-            if (artData.webImage && artData.webImage.url) {
-                imageUrlForDisplay = artData.webImage.url;
-                const img = document.createElement('img');
-                img.src = imageUrlForDisplay;
-                img.alt = artData.title || "Rijksmuseum Art";
-                img.onload = updateHeights;
-                img.onerror = () => {
-                    mediaContainer.innerHTML = `<div class="media-error">Rijksmuseum image failed to load.</div>`;
-                    updateHeights();
-                };
-                mediaContainer.appendChild(img);
-            } else {
-                mediaContainer.innerHTML = `<div class="media-error">Rijksmuseum image not available.</div>`;
-                updateHeights();
-            }
-            let caption = artData.title || "Untitled Artwork";
-            const year = artData.dating && artData.dating.presentingDate ? artData.dating.presentingDate : null;
-            if (year) caption += ` (${year})`;
-            if (artData.materials && Array.isArray(artData.materials) && artData.materials.length > 0) {
-                caption += `\nMaterials: ${artData.materials.join(', ')}`;
-            }
-            if (artData.techniques && Array.isArray(artData.techniques) && artData.techniques.length > 0) {
-                caption += `\nTechniques: ${artData.techniques.join(', ')}`;
-            }
-            const artist = artData.principalMakers && artData.principalMakers.length > 0 ? artData.principalMakers[0] : null;
-            if (artist && artist.name) {
-                caption += `\n${artist.name}`;
-                const birthYearStr = artist.dateOfBirth ? String(artist.dateOfBirth).substring(0, 4) : null;
-                const deathYearStr = artist.dateOfDeath ? String(artist.dateOfDeath).substring(0, 4) : null;
-                if (birthYearStr && deathYearStr) caption += ` (${birthYearStr}–${deathYearStr})`;
-                else if (birthYearStr) caption += ` (b. ${birthYearStr})`;
-                else if (deathYearStr) caption += ` (d. ${deathYearStr})`;
-            }
-            titleLink.style.whiteSpace = 'pre-line';
-            titleLink.textContent = caption;
-            const imageLinkForCaption = imageUrlForDisplay || '#';
-            titleLink.href = imageLinkForCaption;
-            if (imageLinkForCaption === '#') {
-                titleLink.target = '';
-                titleLink.removeAttribute('rel');
-            } else {
-                titleLink.target = '_blank';
-                titleLink.rel = 'noopener noreferrer';
-            }
-            if (!imageUrlForDisplay) updateHeights();
-        }
+        // --- 1. Rijksmuseum (New 2026 Linked Art Data Services API, no API key required) ---
+        async function fetchRijksmuseum() {
+            const queries = [
+                'type=painting',
+                'type=print',
+                'type=drawing',
+                'material=oil%20paint',
+                'material=canvas',
+                'description=landscape',
+                'description=portrait',
+                'description=flower',
+                'description=sea',
+                'description=still%20life'
+            ];
+            const searchUrl = `https://data.rijksmuseum.nl/search/collection?imageAvailable=true&${pickRandom(queries)}`;
+            const searchData = await fetchJsonWithTimeout(searchUrl);
 
-        // --- Metropolitan Museum of Art Functions (for Box 2) ---
-        /**
-         * Fetches a random artwork from the Metropolitan Museum of Art's collection.
-         * This API is simpler and does not require an API key.
-         * This function works by:
-         * 1. Searching for highlighted artworks that are supposed to have images.
-         * 2. This search returns a list of IDs for all matching artworks.
-         * 3. It then picks a random ID from the list and fetches the full details for that artwork.
-         * 4. IMPORTANT: Sometimes an artwork marked as having an image doesn't have a usable one.
-         *    To handle this, the function will "retry" up to 10 times with a new random ID until
-         *    it finds an artwork that has a valid image URL.
-         *
-         * Key API Parameters Used:
-         * - isHighlight: 'true' - Narrows the search to only include major works in the collection. Can be set to 'false' for a wider selection.
-         * - hasImages: 'true' - Filters for artworks that are flagged as having an image. This should be kept 'true'.
-         * - q: 'a' - A very broad search query ('a' appears in most titles/descriptions) to get a large
-         *   and varied list of artworks. You could change this to something more specific,
-         *   like 'q=sunflowers' to get art related to sunflowers, or 'q=monet' to search for a specific artist.
-         */
-        async function fetchMetArt(boxElement) {
-            const boxId = boxElement.id;
-            const mediaView = boxElement.querySelector('.media-view');
-            const mediaContainer = mediaView.querySelector('.media-item-container');
-            const titleLink = mediaView.querySelector('.media-title a');
+            let items = searchData.orderedItems || [];
+            if (items.length === 0) throw new Error('No Rijksmuseum items returned');
 
-            if (!mediaContainer || !titleLink) {
-                if (mediaContainer) mediaContainer.innerHTML = `<div class="media-error">Page Error: Display elements not found for Met Art.</div>`;
-                else console.error("Critical Page Error: mediaContainer not found for Met Art in " + boxId);
-                if (mediaView) activateView(mediaView, boxElement);
-                else if (boxElement) boxElement.classList.add('content-shown');
-                return;
+            // Occasionally step to page 2 for more variety
+            if (searchData.next && searchData.next.id && Math.random() < 0.5) {
+                try {
+                    const page2 = await fetchJsonWithTimeout(searchData.next.id);
+                    if (page2.orderedItems && page2.orderedItems.length > 0) {
+                        items = page2.orderedItems;
+                    }
+                } catch (_) { /* stick with page 1 */ }
             }
-            mediaContainer.innerHTML = '<div class="media-loading">Loading Metropolitan Museum Art...</div>';
-            titleLink.textContent = 'Loading art data...';
-            titleLink.href = '#';
-            if (mediaView.classList.contains('active-internal-view')) {
-                activateView(mediaView, boxElement);
-            }
-            const searchUrl = `https://collectionapi.metmuseum.org/public/collection/v1/search?isHighlight=true&hasImages=true&q=a`;
-            try {
-                const responseSearch = await fetch(searchUrl);
-                if (!responseSearch.ok) throw new Error(`Met API (search) error! status: ${responseSearch.status}`);
-                const dataSearch = await responseSearch.json();
-                if (!dataSearch.objectIDs || dataSearch.objectIDs.length === 0) throw new Error('No art objects found from Met API search.');
-                
-                let artDataWithImage = null;
-                const maxRetries = 10; // Number of times to try finding an artwork with an image.
 
-                for (let i = 0; i < maxRetries; i++) {
-                    const randomIndex = Math.floor(Math.random() * dataSearch.objectIDs.length);
-                    const randomObjectID = dataSearch.objectIDs[randomIndex];
-                    const detailUrl = `https://collectionapi.metmuseum.org/public/collection/v1/objects/${randomObjectID}`;
-                    
-                    try {
-                        const responseDetail = await fetch(detailUrl);
-                        if (!responseDetail.ok) {
-                            console.warn(`Met API detail fetch for ${randomObjectID} failed. Retrying...`);
-                            continue; // Skip to next iteration of the loop.
+            const ldHeaders = { headers: { 'Accept': 'application/ld+json' } };
+
+            for (let attempt = 0; attempt < 3; attempt++) {
+                const item = pickRandom(items);
+                const objectUri = typeof item === 'string' ? item : item.id;
+                if (!objectUri) continue;
+
+                const obj = await fetchJsonWithTimeout(objectUri, ldHeaders);
+
+                // Resolve image URL via Linked Art chain:
+                // HumanMadeObject -> shows (VisualItem) -> digitally_shown_by (DigitalObject) -> access_point
+                let imageUrl = null;
+
+                // Direct check on subject_of if present
+                if (Array.isArray(obj.subject_of)) {
+                    for (const sub of obj.subject_of) {
+                        const carried = Array.isArray(sub.digitally_carried_by) ? sub.digitally_carried_by : [];
+                        for (const c of carried) {
+                            const ap = Array.isArray(c.access_point) ? c.access_point[0] : null;
+                            if (ap && ap.id && ap.id.includes('iiif.micr.io')) {
+                                imageUrl = ap.id;
+                                break;
+                            }
                         }
-                        
-                        const artData = await responseDetail.json();
-                        // Check if the artwork has a primary image URL.
-                        if (artData && artData.primaryImage && artData.primaryImage.length > 0) {
-                            artDataWithImage = artData;
-                            break; // Successfully found an artwork with an image, so exit the loop.
-                        }
-                    } catch (fetchError) {
-                        console.warn(`Network error fetching Met object ${randomObjectID}:`, fetchError, 'Retrying...');
+                        if (imageUrl) break;
                     }
                 }
 
-                if (artDataWithImage) {
-                    displayMetArt(boxElement, artDataWithImage);
-                } else {
-                    // If no artwork with an image was found after all retries, throw an error.
-                    throw new Error(`Failed to find an artwork with an image after ${maxRetries} attempts.`);
+                // Standard Linked Art shows -> digitally_shown_by -> access_point chain
+                if (!imageUrl && Array.isArray(obj.shows) && obj.shows.length > 0 && obj.shows[0].id) {
+                    const visualItem = await fetchJsonWithTimeout(obj.shows[0].id, ldHeaders);
+                    const shownBy = Array.isArray(visualItem.digitally_shown_by) ? visualItem.digitally_shown_by : [];
+                    if (shownBy.length > 0 && shownBy[0].id) {
+                        const digitalObj = await fetchJsonWithTimeout(shownBy[0].id, ldHeaders);
+                        const accessPoints = Array.isArray(digitalObj.access_point) ? digitalObj.access_point : [];
+                        if (accessPoints.length > 0 && accessPoints[0].id) {
+                            imageUrl = accessPoints[0].id;
+                        }
+                    }
                 }
-            } catch (error) {
-                console.error("Error fetching Metropolitan Museum art for " + boxId + ":", error);
-                mediaContainer.innerHTML = `<div class="media-error">Failed to load Met art: ${error.message}</div>`;
-                titleLink.textContent = 'Failed to load title';
-                if (mediaView.classList.contains('active-internal-view')) {
-                    activateView(mediaView, boxElement);
+
+                if (!imageUrl) continue;
+
+                // Format Micrio IIIF URL for fast web display (1000px wide)
+                if (imageUrl.includes('iiif.micr.io')) {
+                    if (/\/full\/max\//.test(imageUrl)) {
+                        imageUrl = imageUrl.replace('/full/max/', '/full/1000,/');
+                    } else if (!/\.(jpg|jpeg|png|webp)$/i.test(imageUrl)) {
+                        imageUrl = `${imageUrl.replace(/\/+$/, '')}/full/1000,/0/default.jpg`;
+                    }
                 }
+
+                // Extract Title
+                let title = obj._label || 'Untitled Artwork';
+                if (Array.isArray(obj.identified_by)) {
+                    const names = obj.identified_by.filter(n => n.type === 'Name' && n.content);
+                    if (names.length > 0) {
+                        const enName = names.find(n =>
+                            Array.isArray(n.language) && n.language.some(l =>
+                                (l._label && /english/i.test(l._label)) || (l.id && l.id.endsWith('300388277'))
+                            )
+                        );
+                        title = (enName || names[0]).content;
+                    }
+                }
+
+                // Extract Date
+                let dateStr = '';
+                const timespan = obj.produced_by?.timespan;
+                if (timespan) {
+                    dateStr = timespan.identified_by?.[0]?.content || timespan._label || '';
+                    if (!dateStr && timespan.begin_of_the_begin) {
+                        dateStr = String(timespan.begin_of_the_begin).substring(0, 4);
+                    }
+                }
+
+                // Extract Creator
+                let creatorName = '';
+                const actors = [];
+                if (Array.isArray(obj.produced_by?.carried_out_by)) {
+                    actors.push(...obj.produced_by.carried_out_by);
+                }
+                if (Array.isArray(obj.produced_by?.part)) {
+                    for (const part of obj.produced_by.part) {
+                        if (Array.isArray(part.carried_out_by)) actors.push(...part.carried_out_by);
+                    }
+                }
+                if (actors.length > 0) {
+                    if (actors[0]._label) {
+                        creatorName = actors[0]._label;
+                    } else if (actors[0].id) {
+                        try {
+                            const actorObj = await fetchJsonWithTimeout(actors[0].id, ldHeaders, 4000);
+                            const actorTitle = actorObj.identified_by?.find(i => i.type === 'Name' && i.content)?.content;
+                            creatorName = actorTitle || actorObj._label || '';
+                        } catch (_) { /* optional */ }
+                    }
+                }
+
+                // Extract Object Number for Rijksmuseum web link
+                let pageUrl = objectUri;
+                if (Array.isArray(obj.identified_by)) {
+                    const inv = obj.identified_by.find(i => i.type === 'Identifier' && i.content && /^[A-Z]{2}-/.test(i.content));
+                    if (inv) {
+                        pageUrl = `https://www.rijksmuseum.nl/en/collection/${encodeURIComponent(inv.content)}`;
+                    }
+                }
+
+                let caption = title;
+                if (dateStr) caption += ` (${dateStr})`;
+                if (creatorName) caption += `\n${creatorName}`;
+
+                return {
+                    sourceName: 'Rijksmuseum',
+                    imageUrl,
+                    caption,
+                    linkUrl: pageUrl
+                };
             }
+
+            throw new Error('Could not resolve a Rijksmuseum image');
         }
 
-        function displayMetArt(boxElement, artData) {
+        // --- 2. Metropolitan Museum of Art (New v1.1 Search API, no API key required) ---
+        async function fetchMetMuseum() {
+            const baseSearch = 'https://collectionapi.metmuseum.org/public/collection/v1.1/search?isHighlight=true&hasImages=true&q=a';
+            const firstPage = await fetchJsonWithTimeout(`${baseSearch}&limit=100&offset=0`);
+
+            let objectIDs = firstPage.objectIDs || [];
+            const total = Math.min(firstPage.total || objectIDs.length, 10000);
+
+            // Grab a random page if there are more than 100 results
+            if (total > 100) {
+                const randomOffset = Math.floor(Math.random() * (total - 100));
+                try {
+                    const pageData = await fetchJsonWithTimeout(`${baseSearch}&limit=100&offset=${randomOffset}`);
+                    if (pageData.objectIDs && pageData.objectIDs.length > 0) {
+                        objectIDs = pageData.objectIDs;
+                    }
+                } catch (_) { /* stick with firstPage */ }
+            }
+
+            if (objectIDs.length === 0) throw new Error('No Met Museum object IDs returned');
+
+            for (let i = 0; i < 6; i++) {
+                if (i > 0) await delay(150);
+                const objectID = pickRandom(objectIDs);
+                try {
+                    const artData = await fetchJsonWithTimeout(
+                        `https://collectionapi.metmuseum.org/public/collection/v1/objects/${objectID}`
+                    );
+                    const imageUrl = artData.primaryImageSmall || artData.primaryImage;
+                    if (!imageUrl) continue;
+
+                    let caption = artData.title || 'Untitled Artwork';
+                    let yearString = artData.objectDate || '';
+                    if (!yearString && artData.objectBeginDate) {
+                        yearString = String(artData.objectBeginDate);
+                        if (artData.objectEndDate && artData.objectBeginDate !== artData.objectEndDate) {
+                            yearString += `–${artData.objectEndDate}`;
+                        }
+                    }
+                    if (yearString) caption += ` (${yearString})`;
+                    if (artData.medium) caption += `\n${artData.medium}`;
+
+                    let artistName = artData.artistDisplayName || '';
+                    if (!artistName && Array.isArray(artData.constituents) && artData.constituents.length > 0) {
+                        const primaryArtist = artData.constituents.find(c => c.role === 'Artist' || c.role === 'Maker');
+                        if (primaryArtist) artistName = primaryArtist.name;
+                    }
+                    if (artistName) {
+                        caption += `\n${artistName}`;
+                        if (artData.artistBeginDate && artData.artistEndDate) {
+                            caption += ` (${artData.artistBeginDate}–${artData.artistEndDate})`;
+                        } else if (artData.artistBeginDate) {
+                            caption += ` (b. ${artData.artistBeginDate})`;
+                        }
+                    }
+
+                    return {
+                        sourceName: 'Metropolitan Museum of Art',
+                        imageUrl,
+                        caption,
+                        linkUrl: artData.objectURL || artData.primaryImage || imageUrl
+                    };
+                } catch (_) {
+                    continue;
+                }
+            }
+
+            throw new Error('Could not find a Met artwork with an image');
+        }
+
+        // --- 3. Art Institute of Chicago API (Key-free fallback) ---
+        async function fetchArtInstituteChicago() {
+            let iiifBase = 'https://www.artic.edu/iiif/2';
+
+            for (let i = 0; i < 4; i++) {
+                const randomPage = Math.floor(Math.random() * 100) + 1;
+                const url = `https://api.artic.edu/api/v1/artworks?page=${randomPage}&limit=100&fields=id,title,artist_display,date_display,medium_display,image_id,is_public_domain`;
+                const json = await fetchJsonWithTimeout(url);
+
+                if (json.config && json.config.iiif_url) {
+                    iiifBase = json.config.iiif_url;
+                }
+
+                const valid = (json.data || []).filter(item => item.image_id && item.is_public_domain);
+                if (valid.length > 0) {
+                    const art = pickRandom(valid);
+                    const imageUrl = `${iiifBase}/${art.image_id}/full/843,/0/default.jpg`;
+
+                    let caption = art.title || 'Untitled Artwork';
+                    if (art.date_display) caption += ` (${art.date_display})`;
+                    if (art.medium_display) caption += `\n${art.medium_display}`;
+                    if (art.artist_display) caption += `\n${art.artist_display}`;
+
+                    return {
+                        sourceName: 'Art Institute of Chicago',
+                        imageUrl,
+                        caption,
+                        linkUrl: art.id ? `https://www.artic.edu/artworks/${art.id}` : imageUrl
+                    };
+                }
+            }
+
+            throw new Error('No Art Institute of Chicago image found');
+        }
+
+        // --- 4. Cleveland Museum of Art Open Access API (Key-free fallback) ---
+        async function fetchClevelandMuseum() {
+            const baseUrl = 'https://openaccess-api.clevelandart.org/api/artworks/?has_image=1&cc0=1';
+            const countData = await fetchJsonWithTimeout(`${baseUrl}&limit=1`);
+            const total = (countData.info && countData.info.total) ? countData.info.total : 30000;
+
+            for (let i = 0; i < 4; i++) {
+                const randomSkip = Math.floor(Math.random() * Math.max(1, total - 10));
+                const json = await fetchJsonWithTimeout(`${baseUrl}&limit=10&skip=${randomSkip}`);
+                const valid = (json.data || []).filter(item => item.images && (item.images.web?.url || item.images.print?.url));
+
+                if (valid.length > 0) {
+                    const art = pickRandom(valid);
+                    const imageUrl = art.images.web?.url || art.images.print?.url;
+
+                    let caption = art.title || 'Untitled Artwork';
+                    if (art.creation_date) caption += ` (${art.creation_date})`;
+                    if (art.technique) caption += `\n${art.technique}`;
+                    if (Array.isArray(art.creators) && art.creators.length > 0 && art.creators[0].description) {
+                        caption += `\n${art.creators[0].description}`;
+                    }
+
+                    return {
+                        sourceName: 'Cleveland Museum of Art',
+                        imageUrl,
+                        caption,
+                        linkUrl: art.url || imageUrl
+                    };
+                }
+            }
+
+            throw new Error('No Cleveland Museum image found');
+        }
+
+        // --- 5. Victoria & Albert Museum API (Key-free fallback) ---
+        async function fetchVAMuseum() {
+            for (let i = 0; i < 4; i++) {
+                const randomPage = Math.floor(Math.random() * 150) + 1;
+                const url = `https://api.vam.ac.uk/v2/objects/search?images_exist=1&page_size=50&page=${randomPage}`;
+                const json = await fetchJsonWithTimeout(url);
+
+                const valid = (json.records || []).filter(r => r._primaryImageId && !r._imageContentWarning);
+                if (valid.length > 0) {
+                    const art = pickRandom(valid);
+                    const imageUrl = `https://framemark.vam.ac.uk/collections/${art._primaryImageId}/full/!1000,1000/0/default.jpg`;
+
+                    let caption = art._primaryTitle || art.objectType || 'Untitled Artwork';
+                    if (art._primaryDate) caption += ` (${art._primaryDate})`;
+                    if (art._primaryMaker?.name) caption += `\n${art._primaryMaker.name}`;
+
+                    return {
+                        sourceName: 'Victoria and Albert Museum',
+                        imageUrl,
+                        caption,
+                        linkUrl: art.systemNumber ? `https://collections.vam.ac.uk/item/${art.systemNumber}` : imageUrl
+                    };
+                }
+            }
+
+            throw new Error('No V&A Museum image found');
+        }
+
+        // --- 6. Curated Public-Domain Masterpieces (Guaranteed Last-Resort Fallback) ---
+        const curatedBackups = {
+            box1: [
+                {
+                    sourceName: 'Rijksmuseum (Archive)',
+                    imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/The_Nightwatch_by_Rembrandt_-_Rijksmuseum.jpg?width=1000',
+                    caption: 'The Night Watch (1642)\nOil on canvas\nRembrandt van Rijn (1606–1669)',
+                    linkUrl: 'https://www.rijksmuseum.nl/en/collection/SK-C-5'
+                },
+                {
+                    sourceName: 'Rijksmuseum (Archive)',
+                    imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Johannes_Vermeer_-_Het_melkmeisje_-_Google_Art_Project.jpg?width=1000',
+                    caption: 'The Milkmaid (c. 1660)\nOil on canvas\nJohannes Vermeer (1632–1675)',
+                    linkUrl: 'https://www.rijksmuseum.nl/en/collection/SK-A-2344'
+                }
+            ],
+            box2: [
+                {
+                    sourceName: 'Metropolitan Museum of Art (Archive)',
+                    imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Wheat-Field-with-Cypresses-(1889)-Vincent-van-Gogh-Met.jpg?width=1000',
+                    caption: 'Wheat Field with Cypresses (1889)\nOil on canvas\nVincent van Gogh (1853–1890)',
+                    linkUrl: 'https://www.metmuseum.org/art/collection/search/436535'
+                },
+                {
+                    sourceName: 'Rijksmuseum (Archive)',
+                    imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Vermeer_-_The_Milkmaid.jpg?width=1000',
+                    caption: 'The Milkmaid (c. 1660)\nOil on canvas\nJohannes Vermeer (1632–1675)',
+                    linkUrl: 'https://www.rijksmuseum.nl/en/collection/SK-A-2344'
+                }
+            ]
+        };
+
+        function createCuratedProvider(boxKey) {
+            return {
+                name: 'Curated Museum Archive',
+                fn: async () => pickRandom(curatedBackups[boxKey])
+            };
+        }
+
+        // --- Fallback Orchestrator ---
+        async function loadBoxWithFallbacks(boxElement, providers) {
             const mediaView = boxElement.querySelector('.media-view');
             const mediaContainer = mediaView.querySelector('.media-item-container');
             const titleLink = mediaView.querySelector('.media-title a');
-            // console.log("Full artData for Met Museum:", artData); // For debugging
-            mediaContainer.innerHTML = '';
-            const updateHeights = () => {
-                if (mediaView.classList.contains('active-internal-view')) {
-                    activateView(mediaView, boxElement);
-                }
-            };
-            let imageUrlForDisplay = null;
-            if (artData.primaryImage && artData.primaryImage.length > 0) {
-                imageUrlForDisplay = artData.primaryImage;
-                const img = document.createElement('img');
-                img.src = imageUrlForDisplay;
-                img.alt = artData.title || "Metropolitan Museum Art";
-                img.onload = updateHeights;
-                img.onerror = () => {
-                    mediaContainer.innerHTML = `<div class="media-error">Met Museum image failed to load.</div>`;
-                    updateHeights();
-                };
-                mediaContainer.appendChild(img);
-            } else {
-                mediaContainer.innerHTML = `<div class="media-error">Met Museum image not available.</div>`;
-                updateHeights();
-            }
-            let caption = artData.title || "Untitled Artwork";
-            let yearString = artData.objectDate || "";
-            if (!yearString && artData.objectBeginDate) {
-                yearString = String(artData.objectBeginDate);
-                if (artData.objectEndDate && artData.objectBeginDate !== artData.objectEndDate) {
-                    yearString += `–${artData.objectEndDate}`;
-                }
-            }
-            if (yearString) caption += ` (${yearString})`;
-            if (artData.medium && artData.medium.length > 0) {
-                caption += `\n${artData.medium}`;
-            }
-            let artistName = artData.artistDisplayName || "";
-            let artistBioForYears = artData.artistDisplayBio || "";
-            let artistBeginDate = artData.artistBeginDate ? String(artData.artistBeginDate) : null;
-            let artistEndDate = artData.artistEndDate ? String(artData.artistEndDate) : null;
-            if (!artistName && artData.constituents && artData.constituents.length > 0) {
-                const primaryArtist = artData.constituents.find(c => c.role === "Artist" || c.role === "Maker"); // Broaden role check
-                if (primaryArtist) artistName = primaryArtist.name;
-            }
-            if (artistName) {
-                caption += `\n${artistName}`;
-                if (artistBeginDate && artistEndDate) {
-                    caption += ` (${artistBeginDate}–${artistEndDate})`;
-                } else if (artistBeginDate) {
-                    caption += ` (b. ${artistBeginDate})`;
-                } else if (artistEndDate) {
-                    caption += ` (d. ${artistEndDate})`;
-                } else if (artistBioForYears) {
-                    const yearMatch = artistBioForYears.match(/\b(\d{4})\b(?:[^\d,]*(?:–|-)\s*(\d{4}))?\b/); // Improved regex for YYYY-YYYY or YYYY
-                    if (yearMatch) {
-                        const birth = yearMatch[1];
-                        const death = yearMatch[2];
-                        if (birth && death) caption += ` (${birth}–${death})`;
-                        else if (birth) caption += ` (b. ${birth})`;
+            const sourceEl = mediaView.querySelector('.media-source');
+
+            if (!mediaContainer || !titleLink) return;
+
+            for (const provider of providers) {
+                mediaContainer.innerHTML = '';
+                const loadingDiv = document.createElement('div');
+                loadingDiv.className = 'media-loading';
+                loadingDiv.textContent = `Loading from ${provider.name}...`;
+                mediaContainer.appendChild(loadingDiv);
+
+                titleLink.textContent = 'Loading art data...';
+                titleLink.href = '#';
+                if (sourceEl) sourceEl.textContent = '';
+
+                try {
+                    const art = await provider.fn();
+                    if (!art || !art.imageUrl) {
+                        throw new Error('Provider returned no image URL');
                     }
+
+                    // Actually verify the image loads before accepting this provider
+                    const loadedImg = await preloadImage(art.imageUrl, art.caption);
+
+                    mediaContainer.innerHTML = '';
+                    mediaContainer.appendChild(loadedImg);
+
+                    titleLink.style.whiteSpace = 'pre-line';
+                    titleLink.textContent = art.caption || 'Untitled Artwork';
+                    titleLink.href = art.linkUrl || art.imageUrl;
+                    titleLink.target = '_blank';
+                    titleLink.rel = 'noopener noreferrer';
+
+                    if (sourceEl) {
+                        sourceEl.textContent = art.sourceName ? `Source: ${art.sourceName}` : '';
+                    }
+                    return; // Success! Stop trying fallbacks.
+                } catch (err) {
+                    console.warn(`[${boxElement.id}] ${provider.name} failed (${err.message}). Trying next fallback...`);
                 }
             }
-            titleLink.style.whiteSpace = 'pre-line';
-            titleLink.textContent = caption;
-            const imageLinkForCaption = imageUrlForDisplay || '#';
-            titleLink.href = imageLinkForCaption;
-            if (imageLinkForCaption === '#') {
-                titleLink.target = '';
-                titleLink.removeAttribute('rel');
-            } else {
-                titleLink.target = '_blank';
-                titleLink.rel = 'noopener noreferrer';
-            }
-            if (!imageUrlForDisplay) updateHeights();
+
+            // Only reached if completely offline
+            mediaContainer.innerHTML = '';
+            const errDiv = document.createElement('div');
+            errDiv.className = 'media-error';
+            errDiv.textContent = 'Unable to load artwork. Please check your internet connection.';
+            mediaContainer.appendChild(errDiv);
+            titleLink.textContent = 'Offline';
+            titleLink.href = '#';
         }
 
-        // --- Generic Click Handler & DOMContentLoaded ---
+        // --- Click Handler & Initialization ---
         function handleMediaBoxClick(event) {
             const box = event.currentTarget;
             const mediaView = box.querySelector('.media-view');
             const placeholderView = box.querySelector('.placeholder-content-view');
 
-            // If a link was clicked, let the browser handle it and don't toggle the view.
-            if (event.target.closest('a')) {
-                return;
-            }
-
-            // Clicks inside a cross-origin iframe won't be detected here, which is expected.
+            if (event.target.closest('a')) return;
 
             const isPlaceholderActive = placeholderView.classList.contains('active-internal-view');
 
             if (isPlaceholderActive) {
-                // If the widget/placeholder is visible, any click on the box (that's not a link)
-                // should switch back to the image view.
                 placeholderView.classList.remove('active-internal-view');
-                placeholderView.style.maxHeight = '0px';
                 mediaView.classList.add('active-internal-view');
-                activateView(mediaView, box);
             } else {
-                // If the image view is visible, only a click on the image itself should
-                // switch to the placeholder view.
                 const clickedOnMediaItem = event.target.closest('.media-item-container img, .media-item-container iframe');
                 if (clickedOnMediaItem) {
                     mediaView.classList.remove('active-internal-view');
-                    mediaView.style.maxHeight = '0px';
                     placeholderView.classList.add('active-internal-view');
-                    activateView(placeholderView, box);
                 }
             }
         }
 
         document.addEventListener('DOMContentLoaded', () => {
+            const rijksmuseum = { name: 'Rijksmuseum', fn: fetchRijksmuseum };
+            const metMuseum = { name: 'Metropolitan Museum of Art', fn: fetchMetMuseum };
+            const chicago = { name: 'Art Institute of Chicago', fn: fetchArtInstituteChicago };
+            const cleveland = { name: 'Cleveland Museum of Art', fn: fetchClevelandMuseum };
+            const vaMuseum = { name: 'Victoria and Albert Museum', fn: fetchVAMuseum };
+
             const box1 = document.getElementById('box1');
-            const box1MediaView = box1.querySelector('.media-view');
             box1.classList.add('content-shown');
-            box1MediaView.classList.add('active-internal-view');
-            fetchRijksmuseumArt(box1);
+            loadBoxWithFallbacks(box1, [
+                rijksmuseum,
+                chicago,
+                cleveland,
+                vaMuseum,
+                metMuseum,
+                createCuratedProvider('box1')
+            ]);
 
             const box2 = document.getElementById('box2');
-            const box2MediaView = box2.querySelector('.media-view');
             box2.classList.add('content-shown');
-            box2MediaView.classList.add('active-internal-view');
-            fetchMetArt(box2);
+            loadBoxWithFallbacks(box2, [
+                metMuseum,
+                cleveland,
+                vaMuseum,
+                chicago,
+                rijksmuseum,
+                createCuratedProvider('box2')
+            ]);
         });
     </script>
 </body>
+
 </html>
